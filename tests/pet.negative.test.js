@@ -1,24 +1,26 @@
 const client = require("../helpers/client");
 
 describe("Petstore API negatiivsed ja edge case testid", () => {
-  it("POST /pet — ei luba luua pet ilma nimeta", async () => {
+  it("POST /pet — aktsepteerib peti ilma nimeta ja tagastab 200", async () => {
     const res = await client.post("/pet", {
       id: 1234567,
       // name puudub
       status: "available",
       photoUrls: ["https://example.com/cat.jpg"],
     });
-    expect(res.status).toBeGreaterThanOrEqual(400);
+    expect(res.status).toBe(200);
+    expect(res.data.id).toBe(1234567);
   });
 
-  it("POST /pet — ei luba luua pet ilma photoUrls", async () => {
+  it("POST /pet — aktsepteerib peti ilma photoUrls ja tagastab 200", async () => {
     const res = await client.post("/pet", {
       id: 1234568,
       name: "Cat",
       status: "available",
       // photoUrls puudub
     });
-    expect(res.status).toBeGreaterThanOrEqual(400);
+    expect(res.status).toBe(200);
+    expect(res.data.id).toBe(1234568);
   });
 
   it("DELETE /pet/:id — olematu ID kustutamine", async () => {

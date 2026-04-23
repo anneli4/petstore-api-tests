@@ -22,25 +22,31 @@ A single pet lifecycle in order:
 2. `GET /pet/:id` — verify it exists
 3. `PUT /pet` — update name and status
 4. `GET /pet/:id` — verify the update
-5. `DELETE /pet/:id` — delete the pet
+5. `GET /pet/findByStatus` — verify query parameter filtering
+6. `DELETE /pet/:id` — delete the pet
+7. `GET /pet/:id` — verify it returns 404 after deletion
 
 ## Test Report
 
 ## Endpoints tested
 
- `POST /pet` — loomine, negatiivsed ja edge case'id
- `GET /pet/:id` — päring olemasolevale ja olematule lemmikloomale
- `PUT /pet` — andmete muutmine
- `DELETE /pet/:id` — kustutamine, sh olematu ID
- `GET /pet/findByStatus` — (soovi korral lisa, kui testisid)
+- `POST /pet` — peti loomine ning sisendivalideerimise kontroll
+- `GET /pet/:id` — olemasoleva ja olematu peti pärimine ID järgi
+- `PUT /pet` — olemasoleva peti uuendamine
+- `DELETE /pet/:id` — peti kustutamine ning olematu ID kontroll
+- `GET /pet/findByStatus` — petide otsimine query-parameetriga staatuse järgi
 
 ## Testitud stsenaariumid
 
- Tavaline lemmiklooma elutsükkel (loomine, päring, muutmine, kustutamine)
+- Tavaline lemmiklooma elutsükkel: loomine, päring, uuendamine, filtreerimine, kustutamine
+- Negatiivsed testid: olematu ID pärimine ja kustutamine
+- Sisendivalideerimise kontroll: API aktsepteerib peti ka siis, kui `name` või `photoUrls` puudub
+- Edge case: väga pika nimega peti loomine
 
 ## Tähelepanekud
- Petstore API lubab luua lemmiklooma ka siis, kui nimi või photoUrls puudub (API ei valideeri kõiki välju)
- Olematu ID päring annab korrektselt 404
- Testid katavad erinevaid HTTP meetodeid (GET, POST, PUT, DELETE)
+- Petstore API aktsepteerib puuduliku sisendiga peti ja tagastab siiski `HTTP 200`, mis viitab puuduvale serveripoolsele valideerimisele
+- Olematu ID päring annab korrektselt `404`
+- Testid katavad erinevaid HTTP meetodeid: `GET`, `POST`, `PUT`, `DELETE`
+- Testid kasutavad nii path-parameetreid (`/pet/{id}`) kui query-parameetreid (`/pet/findByStatus?status=sold`)
 
 

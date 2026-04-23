@@ -42,6 +42,15 @@ describe("Pet lifecycle", () => {
     expect(res.data.status).toBe("sold");
   });
 
+  it("GET /pet/findByStatus — returns pets filtered by status", async () => {
+    const res = await client.get("/pet/findByStatus", {
+      params: { status: "sold" },
+    });
+
+    expect(res.status).toBe(200);
+    expect(Array.isArray(res.data)).toBe(true);
+  });
+
   it("DELETE /pet/:id — deletes the pet", async () => {
     const res = await client.delete(`/pet/${PET_ID}`);
 
